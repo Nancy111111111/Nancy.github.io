@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贝因美优悠高儿童学生奶粉</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B00',
+                        secondary: '#FFB800',
+                        accent: '#E63900',
+                        gold: '#FFD700',
+                        cream: '#FFF8E7',
+                        dark: '#8B4513'
+                    },
+                    fontFamily: {
+                        sans: ['Arial', 'Helvetica', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .btn-hover {
+                transition: all 0.3s ease;
+            }
+            .btn-hover:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream min-h-screen">
+    <!-- 产品图片部分 -->
+    <div class="w-full">
+        <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/e6f9356226054d62a93b2b81b74a0ee0.jpg~tplv-a9rns2rl98-24:720:720.image?rcl=20250919172831D3783FA8D1227A85F920&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1758878912&x-signature=N1yQrZa3Qe27DBRHCCahNuul%2FTY%3D" 
+             alt="贝因美优悠高儿童学生奶粉产品展示图" 
+             class="w-full h-auto object-cover"
+             style="max-width: 100%;">
+    </div>
+
+    <!-- 底部价格和购买按钮部分 -->
+    <div class="bg-gradient-to-r from-accent to-primary py-8 px-4 md:px-8">
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- 价格信息 -->
+            <div class="text-center md:text-left">
+                <p class="text-white text-lg md:text-xl font-medium mb-2">到手价</p>
+                <div class="flex items-baseline">
+                    <span class="text-4xl md:text-5xl font-bold text-white">¥150</span>
+                    <span class="text-white/80 ml-2 line-through">¥198</span>
+                </div>
+                <p class="text-white/90 text-sm mt-2">800g罐装 | 限时优惠</p>
+            </div>
+
+            <!-- 购买按钮 -->
+            <div class="w-full md:w-auto">
+                <button class="bg-secondary hover:bg-yellow-400 text-white font-bold py-4 px-10 md:px-16 rounded-full text-lg shadow-lg btn-hover flex items-center justify-center">
+                    <i class="fa fa-shopping-cart mr-2"></i>
+                    立即抢购
+                </button>
+            </div>
+        </div>
+
+        <!-- 保障信息 -->
+        <div class="max-w-4xl mx-auto mt-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="flex flex-col items-center">
+                <i class="fa fa-truck text-white text-xl mb-1"></i>
+                <span class="text-white text-sm">闪电发货</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fa fa-shield text-white text-xl mb-1"></i>
+                <span class="text-white text-sm">正品保障</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fa fa-refresh text-white text-xl mb-1"></i>
+                <span class="text-white text-sm">7天无理由</span>
+            </div>
+            <div class="flex flex-col items-center">
+                <i class="fa fa-headphones text-white text-xl mb-1"></i>
+                <span class="text-white text-sm">专业客服</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 购买按钮点击效果
+        const buyButton = document.querySelector('button');
+        buyButton.addEventListener('click', () => {
+            // 模拟加入购物车效果
+            const originalText = buyButton.innerHTML;
+            buyButton.innerHTML = '<i class="fa fa-check mr-2"></i>已加入购物车';
+            buyButton.classList.add('bg-green-500');
+            buyButton.classList.remove('bg-secondary', 'hover:bg-yellow-400');
+            
+            setTimeout(() => {
+                buyButton.innerHTML = originalText;
+                buyButton.classList.remove('bg-green-500');
+                buyButton.classList.add('bg-secondary', 'hover:bg-yellow-400');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
